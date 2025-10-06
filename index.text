@@ -1,0 +1,31 @@
+name: Production Deployment and Test
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Run Unit Tests
+      run: |
+        echo 'Running unit tests...'
+        # Тест командалары осында
+
+    - name: Deploy to Production
+      if: success()
+      run: |
+        echo 'Deploying to production...'
+        # Орналастыру скрипті
+
+    - name: Run Production Tests
+      if: success()
+      run: |
+        echo 'Running production tests...'
+        # Өндірістік тест скрипті
